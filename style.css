@@ -1,0 +1,318 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #03045e, #0077b6, #00b4d8);
+    transition: all 0.3s ease;
+}
+
+/* Dark Mode */
+body.dark-mode {
+    background: linear-gradient(135deg, #0b0c10, #1f2833);
+}
+
+/* Theme Toggle */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    z-index: 50;
+    transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+.theme-toggle .icon {
+    width: 24px;
+    height: 24px;
+}
+
+/* Container */
+.container {
+    max-width: 500px;
+    width: 100%;
+    padding: 40px 30px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Password Input */
+.input-box {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.pass-box {
+    width: 100%;
+    height: 48px;
+    padding: 10px 50px 10px 16px;
+    font-size: 17px;
+    font-weight: bold;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(8px);
+    color: white;
+    outline: none;
+}
+
+.pass-box::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.copy-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.copy-btn:hover {
+    transform: translateY(-50%) scale(1.1);
+}
+
+.copy-btn .icon {
+    width: 24px;
+    height: 24px;
+}
+
+/* Strength Bar */
+.strength-bar {
+    position: relative;
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 25px;
+    margin-bottom: 16px;
+    overflow: hidden;
+}
+
+.strength-bar::before {
+    content: "";
+    position: absolute;
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+.strength-bar.weak::before {
+    width: 20%;
+    background: #ff4d6d;
+}
+
+.strength-bar.medium::before {
+    width: 50%;
+    background: #ffd60a;
+}
+
+.strength-bar.strong::before {
+    width: 100%;
+    background: #4cc9f0;
+}
+
+/* Slider */
+.slider {
+    width: 100%;
+    margin: 16px 0;
+    accent-color: #00b4d8;
+    cursor: pointer;
+}
+
+/* Rows */
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 16px 0;
+    color: white;
+}
+
+.value {
+    font-weight: bold;
+}
+
+/* Options */
+.options {
+    margin-bottom: 24px;
+}
+
+input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: #00b4d8;
+}
+
+/* Generate Button */
+.gen-btn {
+    width: 100%;
+    padding: 16px 0;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    background: rgba(0, 119, 182, 0.6);
+    backdrop-filter: blur(8px);
+    transition: background 0.3s ease;
+}
+
+.gen-btn:hover {
+    background: rgba(0, 119, 182, 0.9);
+}
+
+body.dark-mode .gen-btn {
+    background: rgba(0, 173, 181, 0.6);
+}
+
+body.dark-mode .gen-btn:hover {
+    background: rgba(0, 173, 181, 1);
+}
+
+/* Toast Notification */
+.toast {
+    position: fixed;
+    bottom: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    padding: 12px 25px;
+    border-radius: 50px;
+    color: white;
+    font-size: 16px;
+    opacity: 0;
+    transition: all 0.5s ease;
+    z-index: 100;
+}
+
+.toast.show {
+    bottom: 40px;
+    opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 30px 24px;
+        max-width: 90%;
+    }
+    
+    .title {
+        font-size: 26px;
+        margin-bottom: 24px;
+    }
+    
+    .row {
+        font-size: 15px;
+    }
+    
+    .gen-btn {
+        font-size: 17px;
+        padding: 14px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 24px 18px;
+    }
+    
+    .title {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+    
+    .pass-box {
+        height: 44px;
+        font-size: 15px;
+        padding: 10px 46px 10px 12px;
+    }
+    
+    .copy-btn .icon {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .row {
+        font-size: 14px;
+        margin: 12px 0;
+    }
+    
+    .row label {
+        max-width: 75%;
+    }
+    
+    .gen-btn {
+        font-size: 16px;
+        padding: 13px 0;
+    }
+    
+    .theme-toggle {
+        width: 48px;
+        height: 48px;
+        top: 16px;
+        right: 16px;
+    }
+    
+    .theme-toggle .icon {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+@media (max-width: 360px) {
+    .container {
+        padding: 20px 15px;
+    }
+    
+    .title {
+        font-size: 20px;
+    }
+    
+    .row {
+        font-size: 13px;
+    }
+    
+    .pass-box {
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Theme Toggle -->
+    <button id="themeToggle" class="theme-toggle">
+        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+        </svg>
+    </button>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Password Copied!</div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <h1 class="title">Password Generator</h1>
+
+        <!-- Password Display -->
+        <div class="input-box">
+            <input 
+                type="text" 
+                id="passBox" 
+                placeholder="Generated password..."
+                readonly
+                class="pass-box"
+            />
+            <button id="copyBtn" class="copy-btn">
+                <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Strength Indicator -->
+        <div id="strengthBar" class="strength-bar"></div>
+
+        <!-- Length Slider -->
+        <input 
+            type="range" 
+            id="lengthSlider" 
+            min="1" 
+            max="30" 
+            value="9"
+            class="slider"
+        />
+        <div class="row">
+            <p>Password Length</p>
+            <span id="lengthValue" class="value">9</span>
+        </div>
+
+        <!-- Options -->
+        <div class="options">
+            <div class="row">
+                <label for="lowercase">Include Lowercase Letters (a-z)</label>
+                <input type="checkbox" id="lowercase" checked>
+            </div>
+
+            <div class="row">
+                <label for="uppercase">Include Uppercase Letters (A-Z)</label>
+                <input type="checkbox" id="uppercase" checked>
+            </div>
+
+            <div class="row">
+                <label for="numbers">Include Numbers (0-9)</label>
+                <input type="checkbox" id="numbers" checked>
+            </div>
+
+            <div class="row">
+                <label for="symbols">Include Symbols (!@#$)</label>
+                <input type="checkbox" id="symbols">
+            </div>
+        </div>
+
+        <!-- Generate Button -->
+        <button id="genBtn" class="gen-btn">
+            Generate Password
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
